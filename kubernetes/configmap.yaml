@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: dvwa-config
+  namespace: dvwa-lab
+  labels:
+    app.kubernetes.io/name: dvwa
+    app.kubernetes.io/part-of: accuknox-dvwa-security-lab
+data:
+  # Database connection settings (non-sensitive)
+  DBMS: "MySQL"
+  DB_SERVER: "dvwa-db-service"
+  DB_PORT: "3306"
+  DB_DATABASE: "dvwa"
+  SQLI_DB: "mysql"
+  # Default to highest security level; lowered explicitly in UI during lab demos
+  DEFAULT_SECURITY_LEVEL: "impossible"
+  DEFAULT_LOCALE: "en"

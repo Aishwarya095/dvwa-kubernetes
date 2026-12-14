@@ -1,0 +1,76 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dvwa-web
+  namespace: dvwa-lab
+  labels:
+    app: dvwa-web
+    tier: frontend
+    app.kubernetes.io/part-of: accuknox-dvwa-security-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: dvwa-web
+  template:
+    metadata:
+      labels:
+        app: dvwa-web
+        tier: frontend
+    spec:
+      containers:
+        - name: dvwa
+          image: ghcr.io/digininja/dvwa:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 80
+              protocol: TCP
+          envFrom:
+            - configMapRef:
+                name: dvwa-config
+          env:
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: dvwa-db-secret
+                  key: DB_USER
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: dvwa-db-secret
+                  key: DB_PASSWORD
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+              add:
+                - CHOWN
+                - DAC_OVERRIDE
+                - NET_BIND_SERVICE
+                - SETGID
+                - SETUID
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          readinessProbe:
+            httpGet:
+              path: /login.php
+              port: 80
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /login.php
+              port: 80
+            initialDelaySeconds: 20
+            periodSeconds: 15
+            timeoutSeconds: 5
+            failureThreshold: 3

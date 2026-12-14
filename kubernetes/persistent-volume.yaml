@@ -1,0 +1,17 @@
+# Dynamic PersistentVolumeClaim using Minikube's default 'standard' StorageClass
+# (k8s.io/minikube-hostpath), which automatically provisions a PersistentVolume.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: dvwa-db-pvc
+  namespace: dvwa-lab
+  labels:
+    app: dvwa-db
+    app.kubernetes.io/part-of: accuknox-dvwa-security-lab
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: standard
+  resources:
+    requests:
+      storage: 2Gi

@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dvwa-lab
+  labels:
+    app.kubernetes.io/name: dvwa
+    app.kubernetes.io/part-of: accuknox-dvwa-security-lab
+    environment: local-lab
+    purpose: security-training

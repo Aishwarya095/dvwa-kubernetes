@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: dvwa-web-service
+  namespace: dvwa-lab
+  labels:
+    app: dvwa-web
+    tier: frontend
+    app.kubernetes.io/part-of: accuknox-dvwa-security-lab
+spec:
+  # NodePort exposes DVWA on the isolated Minikube internal bridge IP (e.g., 192.168.49.2:30080)
+  # for local Ubuntu browser access without exposing it to the public internet.
+  type: NodePort
+  selector:
+    app: dvwa-web
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80
+      nodePort: 30080
+      protocol: TCP

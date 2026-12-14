@@ -1,0 +1,45 @@
+=== MINIKUBE STATUS ===
+minikube
+type: Control Plane
+host: Running
+kubelet: Running
+apiserver: Running
+kubeconfig: Configured
+
+
+=== KUBECTL GET NODES ===
+NAME       STATUS   ROLES           AGE    VERSION   INTERNAL-IP    EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION      CONTAINER-RUNTIME
+minikube   Ready    control-plane   196d   v1.35.1   192.168.49.2   <none>        Debian GNU/Linux 12 (bookworm)   6.8.0-149-generic   docker://29.2.1
+
+=== KUBECTL CLUSTER-INFO ===
+Kubernetes control plane is running at https://192.168.49.2:8443
+CoreDNS is running at https://192.168.49.2:8443/api/v1/namespaces/kube-system/services/kube-dns:dns/proxy
+
+To further debug and diagnose cluster problems, use 'kubectl cluster-info dump'.
+
+=== KUBECTL GET ALL,PVC,CM,SECRET -N DVWA-LAB ===
+NAME                            READY   STATUS    RESTARTS   AGE    IP             NODE       NOMINATED NODE   READINESS GATES
+pod/dvwa-db-758f95bf89-ssgdm    1/1     Running   0          4m7s   10.244.1.111   minikube   <none>           <none>
+pod/dvwa-web-66d96d8f94-nb8bp   1/1     Running   0          4m7s   10.244.1.110   minikube   <none>           <none>
+
+NAME                       TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE    SELECTOR
+service/dvwa-db-service    ClusterIP   10.105.169.69    <none>        3306/TCP       4m7s   app=dvwa-db
+service/dvwa-web-service   NodePort    10.100.210.246   <none>        80:30080/TCP   4m7s   app=dvwa-web
+
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE    CONTAINERS   IMAGES                          SELECTOR
+deployment.apps/dvwa-db    1/1     1            1           4m7s   mariadb      docker.io/library/mariadb:10    app=dvwa-db
+deployment.apps/dvwa-web   1/1     1            1           4m7s   dvwa         ghcr.io/digininja/dvwa:latest   app=dvwa-web
+
+NAME                                  DESIRED   CURRENT   READY   AGE    CONTAINERS   IMAGES                          SELECTOR
+replicaset.apps/dvwa-db-758f95bf89    1         1         1       4m7s   mariadb      docker.io/library/mariadb:10    app=dvwa-db,pod-template-hash=758f95bf89
+replicaset.apps/dvwa-web-66d96d8f94   1         1         1       4m7s   dvwa         ghcr.io/digininja/dvwa:latest   app=dvwa-web,pod-template-hash=66d96d8f94
+
+NAME                                STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE    VOLUMEMODE
+persistentvolumeclaim/dvwa-db-pvc   Bound    pvc-8e486258-b226-4dd3-9323-3cf2895b5cc8   2Gi        RWO            standard       <unset>                 4m7s   Filesystem
+
+NAME                         DATA   AGE
+configmap/dvwa-config        7      4m7s
+configmap/kube-root-ca.crt   1      8m3s
+
+NAME                    TYPE     DATA   AGE
+secret/dvwa-db-secret   Opaque   6      4m7s

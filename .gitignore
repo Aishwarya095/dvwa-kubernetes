@@ -1,0 +1,8 @@
+# Ignore actual Kubernetes secrets containing real lab passwords
+kubernetes/secrets.yaml
+
+# Ignore temporary Python virtual environments or screenshot caches
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
