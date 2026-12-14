@@ -1,8 +1,6 @@
 # Kubernetes + DVWA Security Lab (AccuKnox Technical Assignment)
-
-**Company:** AccuKnox India Private Limited  
-**Role:** Solution Engineer Trainee – Technical Assignment  
-**Problem Statement 2:** Deploy a local Kubernetes cluster (using Minikube) and deploy the DVWA application. Showcase/demonstrate 3 attack surfaces as mentioned in its documentation.
+ 
+**Problem Statement :** Deploy a local Kubernetes cluster (using Minikube) and deploy the DVWA application. Showcase/demonstrate 3 attack surfaces as mentioned in its documentation.
 
 ---
 
