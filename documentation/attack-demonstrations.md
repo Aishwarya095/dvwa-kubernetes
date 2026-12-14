@@ -10,6 +10,7 @@ All demonstrations below were executed **exclusively** inside the isolated local
    - ![Setup Page](../screenshots/dvwa-deployment/01-setup-page.png)
    - ![Database Initialized](../screenshots/dvwa-deployment/02-database-initialized.png)
 2. Logged in at `/login.php` with `admin` / `password` and set **DVWA Security Level** to `low` for vulnerability demonstration.
+   - ![Login Page](../screenshots/dvwa-deployment/03-login-page.png)
    - ![DVWA Home](../screenshots/dvwa-deployment/04-dvwa-home.png)
    - ![Security Level Low](../screenshots/dvwa-deployment/05-security-level-low.png)
 

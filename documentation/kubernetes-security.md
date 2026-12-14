@@ -13,7 +13,7 @@ Deploying DVWA inside Kubernetes **does not make DVWA secure**. As demonstrated 
 - If `dvwa-web` is compromised via PHP upload, the attacker lands inside the `dvwa-web` container filesystem and network namespace rather than directly on the Ubuntu VMware host.
 
 ### 2. Pod Security (`securityContext`)
-In [dvwa-deployment.yaml](file:///home/aishwarya/accuknox-dvwa-kubernetes/kubernetes/dvwa-deployment.yaml), we hardened the container with:
+In [dvwa-deployment.yaml](../kubernetes/dvwa-deployment.yaml), we hardened the container with:
 ```yaml
 securityContext:
   allowPrivilegeEscalation: false
@@ -44,7 +44,7 @@ securityContext:
   - In production (or Minikube started with `--cni=calico` / `--cni=cilium`), a **Zero-Trust `NetworkPolicy`** would enforce default-deny ingress/egress and allow **only** `dvwa-web` Pods to reach `dvwa-db` on TCP `3306`, while blocking `dvwa-web` from making arbitrary outbound internet connections (preventing reverse shells or data exfiltration).
 
 ### 5. Secrets Management
-- Sensitive credentials are separated from [configmap.yaml](file:///home/aishwarya/accuknox-dvwa-kubernetes/kubernetes/configmap.yaml) and placed in `Secret` `dvwa-db-secret`, with [secrets.example.yaml](file:///home/aishwarya/accuknox-dvwa-kubernetes/kubernetes/secrets.example.yaml) tracked in Git and `kubernetes/secrets.yaml` excluded via `.gitignore`.
+- Sensitive credentials are separated from [configmap.yaml](../kubernetes/configmap.yaml) and placed in `Secret` `dvwa-db-secret`, with [secrets.example.yaml](../kubernetes/secrets.example.yaml) tracked in Git and `kubernetes/secrets.yaml` excluded via `.gitignore`.
 - **Important Caveat:** Kubernetes `Secret` values are base64-encoded by default in `etcd`, not encrypted unless **Encryption at Rest** (`EncryptionConfiguration`) is enabled on `kube-apiserver`. Production clusters integrate **HashiCorp Vault**, **AWS/GCP KMS**, or **External Secrets Operator**.
 
 ### 6. Resource Limits

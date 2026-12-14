@@ -18,7 +18,7 @@ This guide documents how the local Kubernetes environment was inspected, configu
 | **Git** | `2.34.1` (`/usr/bin/git`) |
 | **Browser** | Mozilla Firefox (`/usr/bin/firefox`) |
 
-> **Important Note:** Docker Engine runs natively inside the Ubuntu VM (not Windows Docker Desktop). Your user account (`aishwarya`) is already a member of the `docker` group (`uid=1000`, `gid=137(docker)`), so `docker` and `minikube` work without `sudo`.
+> **Important Note:** Docker Engine runs natively inside the Ubuntu VM (not Windows Docker Desktop). Adding your user account to the `docker` group allows `docker` and `minikube` to run without `sudo`.
 
 ---
 

@@ -18,7 +18,7 @@ This guide walks through deploying Damn Vulnerable Web Application (DVWA) and it
 Never commit real credentials to Git. Copy the example secret template and customize the passwords:
 
 ```bash
-cd ~/accuknox-dvwa-kubernetes
+cd dvwa-kubernetes
 cp kubernetes/secrets.example.yaml kubernetes/secrets.yaml
 # Edit kubernetes/secrets.yaml to set strong local lab passwords for MYSQL_ROOT_PASSWORD, MYSQL_PASSWORD, and DB_PASSWORD
 ```

@@ -56,26 +56,26 @@ If you are coming from an AI/ML or software background, think of Kubernetes as a
 ### 4. Deployment
 - **What it is:** A declarative controller that manages stateless or single-replica Pods via a `ReplicaSet`. It ensures the desired number of Pods are running, replaces crashed Pods, and handles rolling updates.
 - **Purpose in this project:**
-  - `dvwa-web` Deployment ([dvwa-deployment.yaml](file:///home/aishwarya/accuknox-dvwa-kubernetes/kubernetes/dvwa-deployment.yaml)) keeps 1 healthy DVWA Pod running with HTTP readiness/liveness probes and CPU/memory limits.
-  - `dvwa-db` Deployment ([database-deployment.yaml](file:///home/aishwarya/accuknox-dvwa-kubernetes/kubernetes/database-deployment.yaml)) manages the MariaDB Pod using `strategy: Recreate` so only one Pod mounts the `ReadWriteOnce` volume at a time.
+  - `dvwa-web` Deployment ([dvwa-deployment.yaml](../kubernetes/dvwa-deployment.yaml)) keeps 1 healthy DVWA Pod running with HTTP readiness/liveness probes and CPU/memory limits.
+  - `dvwa-db` Deployment ([database-deployment.yaml](../kubernetes/database-deployment.yaml)) manages the MariaDB Pod using `strategy: Recreate` so only one Pod mounts the `ReadWriteOnce` volume at a time.
 
 ### 5. Service
 - **What it is:** A stable virtual IP and DNS name in front of a dynamic set of Pods (selected by labels). Even if a Pod restarts and gets a new Pod IP, the Service address stays constant.
 - **Purpose in this project:**
-  - `dvwa-db-service` ([database-service.yaml](file:///home/aishwarya/accuknox-dvwa-kubernetes/kubernetes/database-service.yaml)) uses `type: ClusterIP`—reachable **only inside the cluster** on `dvwa-db-service:3306`.
-  - `dvwa-web-service` ([dvwa-service.yaml](file:///home/aishwarya/accuknox-dvwa-kubernetes/kubernetes/dvwa-service.yaml)) uses `type: NodePort`—exposes port `80` on the Minikube node port `30080` (`http://192.168.49.2:30080`) for local browser access inside Ubuntu.
+  - `dvwa-db-service` ([database-service.yaml](../kubernetes/database-service.yaml)) uses `type: ClusterIP`—reachable **only inside the cluster** on `dvwa-db-service:3306`.
+  - `dvwa-web-service` ([dvwa-service.yaml](../kubernetes/dvwa-service.yaml)) uses `type: NodePort`—exposes port `80` on the Minikube node port `30080` (`http://192.168.49.2:30080`) for local browser access inside Ubuntu.
 
 ### 6. Namespace
 - **What it is:** A virtual partition inside a single Kubernetes cluster that isolates resource names, quotas, and access policies between teams or projects.
-- **Purpose in this project:** `dvwa-lab` ([namespace.yaml](file:///home/aishwarya/accuknox-dvwa-kubernetes/kubernetes/namespace.yaml)) isolates all DVWA resources from your existing workloads in `default`, `knative-serving`, `kourier-system`, and `monitoring`.
+- **Purpose in this project:** `dvwa-lab` ([namespace.yaml](../kubernetes/namespace.yaml)) isolates all DVWA resources from your existing workloads in `default`, `knative-serving`, `kourier-system`, and `monitoring`.
 
 ### 7. ConfigMap
 - **What it is:** A Kubernetes object that stores **non-sensitive** key-value configuration separately from container images.
-- **Purpose in this project:** `dvwa-config` ([configmap.yaml](file:///home/aishwarya/accuknox-dvwa-kubernetes/kubernetes/configmap.yaml)) injects `DBMS=MySQL`, `DB_SERVER=dvwa-db-service`, `DB_PORT=3306`, `DB_DATABASE=dvwa`, `DEFAULT_SECURITY_LEVEL=impossible`, `DEFAULT_LOCALE=en`, and `SQLI_DB=mysql` as environment variables into the DVWA container.
+- **Purpose in this project:** `dvwa-config` ([configmap.yaml](../kubernetes/configmap.yaml)) injects `DBMS=MySQL`, `DB_SERVER=dvwa-db-service`, `DB_PORT=3306`, `DB_DATABASE=dvwa`, `DEFAULT_SECURITY_LEVEL=impossible`, `DEFAULT_LOCALE=en`, and `SQLI_DB=mysql` as environment variables into the DVWA container.
 
 ### 8. Secret
 - **What it is:** Similar to a ConfigMap, but specifically intended for **sensitive data** (passwords, tokens, keys) so credentials are not hardcoded into YAML Deployments or container images.
-- **Purpose in this project:** `dvwa-db-secret` ([secrets.example.yaml](file:///home/aishwarya/accuknox-dvwa-kubernetes/kubernetes/secrets.example.yaml)) supplies `MYSQL_ROOT_PASSWORD`, `MYSQL_DATABASE`, `MYSQL_USER`, `MYSQL_PASSWORD`, `DB_USER`, and `DB_PASSWORD` to MariaDB and DVWA. The real `kubernetes/secrets.yaml` is excluded via `.gitignore`.
+- **Purpose in this project:** `dvwa-db-secret` ([secrets.example.yaml](../kubernetes/secrets.example.yaml)) supplies `MYSQL_ROOT_PASSWORD`, `MYSQL_DATABASE`, `MYSQL_USER`, `MYSQL_PASSWORD`, `DB_USER`, and `DB_PASSWORD` to MariaDB and DVWA. The real `kubernetes/secrets.yaml` is excluded via `.gitignore`.
 
 ### 9. PersistentVolume (PV)
 - **What it is:** A cluster-level piece of storage provisioned by an administrator or dynamically by a `StorageClass` that outlives individual Pods.
@@ -83,4 +83,4 @@ If you are coming from an AI/ML or software background, think of Kubernetes as a
 
 ### 10. PersistentVolumeClaim (PVC)
 - **What it is:** A namespace-scoped **request for storage** made by a workload (specifying size and access mode like `ReadWriteOnce`). Kubernetes binds the PVC to a matching PV.
-- **Purpose in this project:** `dvwa-db-pvc` ([persistent-volume.yaml](file:///home/aishwarya/accuknox-dvwa-kubernetes/kubernetes/persistent-volume.yaml)) claims `2Gi` (`ReadWriteOnce`, `standard` StorageClass) and mounts it at `/var/lib/mysql` inside `dvwa-db`, ensuring DVWA users and lab tables persist across Pod restarts.
+- **Purpose in this project:** `dvwa-db-pvc` ([persistent-volume.yaml](../kubernetes/persistent-volume.yaml)) claims `2Gi` (`ReadWriteOnce`, `standard` StorageClass) and mounts it at `/var/lib/mysql` inside `dvwa-db`, ensuring DVWA users and lab tables persist across Pod restarts.

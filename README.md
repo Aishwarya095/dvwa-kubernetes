@@ -54,7 +54,7 @@ See [documentation/architecture.md](documentation/architecture.md) for beginner-
 ## 4. Project Structure
 
 ```text
-accuknox-dvwa-kubernetes/
+dvwa-kubernetes/
 ├── README.md
 ├── .gitignore
 ├── kubernetes/
@@ -93,7 +93,7 @@ Full instructions are in [documentation/setup-guide.md](documentation/setup-guid
 minikube start --driver=docker
 
 # 2. Create local secret from template (secrets.yaml is gitignored)
-cd ~/accuknox-dvwa-kubernetes
+cd dvwa-kubernetes
 cp kubernetes/secrets.example.yaml kubernetes/secrets.yaml
 # Edit kubernetes/secrets.yaml with your chosen local passwords
 
